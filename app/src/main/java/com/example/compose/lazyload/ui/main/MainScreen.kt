@@ -1,5 +1,6 @@
 package com.example.compose.lazyload.ui.main
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ private val tabItems = listOf(
     TabItem("我的")
 )
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,
@@ -67,22 +69,15 @@ fun MainScreen(
                 }
             )
         }
-    ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-        ) {
-            // 根据选中的Tab显示对应页面
-            // 只有当前选中的Tab会进入Composition，其他Tab被移除
-            // 但各Tab的ViewModel因为有固定key会被保留，切换时不会销毁
-            when (uiState.currentTabIndex) {
-                0 -> HomeTab()
-                1 -> CategoryTab()
-                2 -> DiscoverTab()
-                3 -> MessageTab()
-                4 -> ProfileTab()
-            }
+    ) {
+        // 各 Tab 自己处理顶部状态栏适配，bottomBar 自己处理底部导航栏适配
+        // 所以这里不需要 paddingValues
+        when (uiState.currentTabIndex) {
+            0 -> HomeTab()
+            1 -> CategoryTab()
+            2 -> DiscoverTab()
+            3 -> MessageTab()
+            4 -> ProfileTab()
         }
     }
 }
