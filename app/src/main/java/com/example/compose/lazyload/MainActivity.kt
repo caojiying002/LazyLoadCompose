@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.compose.lazyload.ui.main.MainScreen
+import com.example.compose.lazyload.ui.pager.PagerDemoScreen
 import com.example.compose.lazyload.ui.theme.LazyLoadComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -13,7 +14,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             LazyLoadComposeTheme {
-                MainScreen()
+                PagerDemoScreen()
             }
         }
     }
